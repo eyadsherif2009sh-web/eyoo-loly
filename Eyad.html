@@ -1,0 +1,367 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Eyoo & loly 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700;900&family=Fredoka:wght@500;700&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe6f0 0%, #ffb3d1 50%, #ff80b3 100%);
+            font-family: 'Cairo', 'Fredoka', sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            overflow: hidden;
+            position: relative;
+            user-select: none;
+        }
+
+        /* خلفية القلوب والكيتي العائمة */
+        .floating-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .floating-item {
+            position: absolute;
+            bottom: -50px;
+            font-size: 24px;
+            animation: floatUp linear infinite;
+            opacity: 0.7;
+        }
+
+        @keyframes floatUp {
+            0% {
+                transform: translateY(0) rotate(0deg) scale(0.8);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.8;
+            }
+            90% {
+                opacity: 0.8;
+            }
+            100% {
+                transform: translateY(-110vh) rotate(360deg) scale(1.2);
+                opacity: 0;
+            }
+        }
+
+        /* الكارت الرئيسي */
+        .card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(15px);
+            -webkit-backdrop-filter: blur(15px);
+            border: 3px solid #fff;
+            border-radius: 35px;
+            padding: 40px 25px;
+            width: 90%;
+            max-width: 480px;
+            text-align: center;
+            box-shadow: 0 20px 50px rgba(255, 51, 133, 0.3), 
+                        inset 0 0 20px rgba(255, 255, 255, 0.9);
+            position: relative;
+            z-index: 2;
+            animation: popIn 0.8s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        @keyframes popIn {
+            0% { transform: scale(0.6); opacity: 0; }
+            100% { transform: scale(1); opacity: 1; }
+        }
+
+        /* شكل الفيونكة / الكيتي فوق الكارت */
+        .kitty-header {
+            font-size: 55px;
+            margin-top: -70px;
+            margin-bottom: 10px;
+            display: inline-block;
+            filter: drop-shadow(0 5px 10px rgba(255, 51, 133, 0.3));
+            animation: bounce 2s ease-in-out infinite;
+        }
+
+        @keyframes bounce {
+            0%, 100% { transform: translateY(0) rotate(-3deg); }
+            50% { transform: translateY(-10px) rotate(3deg); }
+        }
+
+        .names {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 2.3rem;
+            font-weight: 700;
+            color: #ff1a75;
+            text-shadow: 2px 2px 0px #fff, 0 0 15px rgba(255, 26, 117, 0.3);
+            margin-bottom: 5px;
+            letter-spacing: 1px;
+        }
+
+        .subtitle {
+            font-size: 1.05rem;
+            color: #cc0052;
+            font-weight: 700;
+            margin-bottom: 20px;
+        }
+
+        .start-date-badge {
+            display: inline-block;
+            background: #ffebf2;
+            color: #ff1a75;
+            padding: 6px 18px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: 700;
+            border: 2px dashed #ff80b3;
+            margin-bottom: 25px;
+        }
+
+        /* مربعات التايمر */
+        .timer-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 10px;
+            margin-bottom: 25px;
+        }
+
+        .time-box {
+            background: linear-gradient(145deg, #ffffff, #ffe6f0);
+            border: 2px solid #ffb3d1;
+            border-radius: 20px;
+            padding: 15px 5px;
+            box-shadow: 0 8px 15px rgba(255, 102, 163, 0.15);
+            transition: transform 0.2s;
+        }
+
+        .time-box:hover {
+            transform: translateY(-5px) scale(1.05);
+        }
+
+        .time-value {
+            font-family: 'Fredoka', sans-serif;
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: #e6005c;
+            line-height: 1.2;
+        }
+
+        .time-label {
+            font-size: 0.85rem;
+            color: #ff4d94;
+            font-weight: 700;
+            margin-top: 4px;
+        }
+
+        /* الرسالة اللطيفة */
+        .love-note {
+            background: rgba(255, 255, 255, 0.7);
+            border-radius: 20px;
+            padding: 15px;
+            font-size: 1rem;
+            color: #b30047;
+            font-weight: 700;
+            min-height: 55px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 20px;
+            border: 1px solid #ffd1e3;
+            transition: opacity 0.3s;
+        }
+
+        /* الزرار التفاعلي */
+        .cute-btn {
+            background: linear-gradient(45deg, #ff3385, #ff66a3);
+            color: white;
+            border: none;
+            padding: 12px 28px;
+            font-family: 'Cairo', sans-serif;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 8px 20px rgba(255, 51, 133, 0.4);
+            transition: all 0.2s ease;
+        }
+
+        .cute-btn:hover {
+            transform: scale(1.07);
+            box-shadow: 0 12px 25px rgba(255, 51, 133, 0.5);
+        }
+
+        .cute-btn:active {
+            transform: scale(0.95);
+        }
+
+        /* تأثير الضغط في أي مكان */
+        .click-pop {
+            position: fixed;
+            pointer-events: none;
+            font-size: 26px;
+            z-index: 999;
+            animation: clickPopAnim 1s ease-out forwards;
+        }
+
+        @keyframes clickPopAnim {
+            0% {
+                transform: translate(-50%, -50%) scale(0.5);
+                opacity: 1;
+            }
+            100% {
+                transform: translate(-50%, -120px) scale(1.5);
+                opacity: 0;
+            }
+        }
+
+        @media (max-width: 400px) {
+            .names { font-size: 1.9rem; }
+            .time-value { font-size: 1.5rem; }
+            .card { padding: 35px 15px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating-bg" id="floatingBg"></div>
+
+    <div class="card">
+        <div class="kitty-header">🐱🎀</div>
+        <h1 class="names">Eyoo 💕 loly</h1>
+        <p class="subtitle">بقالنا سوا من أول لحظة عرفنا فيها بعض ✨</p>
+        
+        <div class="start-date-badge">
+            📅 18 / 12 / 2026 — ⏰ 12:28 PM
+        </div>
+
+        <div class="timer-grid">
+            <div class="time-box">
+                <div class="time-value" id="days">0</div>
+                <div class="time-label">يوم</div>
+            </div>
+            <div class="time-box">
+                <div class="time-value" id="hours">00</div>
+                <div class="time-label">ساعة</div>
+            </div>
+            <div class="time-box">
+                <div class="time-value" id="minutes">00</div>
+                <div class="time-label">دقيقة</div>
+            </div>
+            <div class="time-box">
+                <div class="time-value" id="seconds">00</div>
+                <div class="time-label">ثانية</div>
+            </div>
+        </div>
+
+        <div class="love-note" id="loveNote">
+            أحلى صدفة في حياتي كلها.. كل ثانية معاكِ بتعدّي هي أحلى من اللي قبلها 💗
+        </div>
+
+        <button class="cute-btn" onclick="changeMessage()">
+            دوسي هنا يا loly 🎀
+        </button>
+    </div>
+
+    <script>
+        // تاريخ البداية: 18 ديسمبر 2026 الساعة 12:28
+        // ملاحظة: لو قصدك 12:28 بعد منتصف الليل (AM) غيّر 12 لـ 0
+        const startDate = new Date("2026-12-18T12:28:00").getTime();
+
+        function updateTimer() {
+            const now = new Date().getTime();
+            const diff = Math.abs(now - startDate);
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60));
+            const minutes = Math.floor((diff % (1000 * 60 * 60)) / (1000 * 60));
+            const seconds = Math.floor((diff % (1000 * 60)) / 1000);
+
+            document.getElementById("days").innerText = days;
+            document.getElementById("hours").innerText = hours.toString().padStart(2, '0');
+            document.getElementById("minutes").innerText = minutes.toString().padStart(2, '0');
+            document.getElementById("seconds").innerText = seconds.toString().padStart(2, '0');
+        }
+
+        setInterval(updateTimer, 1000);
+        updateTimer();
+
+        // رسائل لطيفة بتتغير لما تدوس على الزرار
+        const messages = [
+            "أحلى صدفة في حياتي كلها.. كل ثانية معاكِ بتعدّي هي أحلى من اللي قبلها 💗",
+            "بحبك يا loly أكتر مما الكلام ممكن يوصف 🎀🐱",
+            "إنتِ أجمل حاجة حصلتلي في الدنيا دي كلها 🌸💕",
+            "Eyoo + loly = أحلى قصة حب للأبد 💖",
+            "ربنا يخليكِ ليا وميحرمنيش من ضحكتك أبداً ✨",
+            "كل ما الوقت بيعدّي بحبك أكتر من الأول 🥺❤️"
+        ];
+        let msgIndex = 0;
+
+        function changeMessage() {
+            const noteEl = document.getElementById("loveNote");
+            noteEl.style.opacity = 0;
+            setTimeout(() => {
+                msgIndex = (msgIndex + 1) % messages.length;
+                noteEl.innerText = messages[msgIndex];
+                noteEl.style.opacity = 1;
+            }, 250);
+            burstHearts();
+        }
+
+        // توليد القلوب والفيونكات والكيتي في الخلفية
+        const emojis = ["💖", "💕", "💗", "🎀", "🐱", "🌸", "✨", "💝", "💓", "🍓"];
+        const bg = document.getElementById("floatingBg");
+
+        function createFloatingItem() {
+            const item = document.createElement("div");
+            item.classList.add("floating-item");
+            item.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            item.style.left = Math.random() * 100 + "vw";
+            item.style.fontSize = (Math.random() * 18 + 18) + "px";
+            item.style.animationDuration = (Math.random() * 5 + 6) + "s";
+            bg.appendChild(item);
+
+            setTimeout(() => {
+                item.remove();
+            }, 11000);
+        }
+
+        setInterval(createFloatingItem, 450);
+
+        // انفجار قلوب لما تدوس على أي مكان في الشاشة
+        document.addEventListener("click", (e) => {
+            const pop = document.createElement("div");
+            pop.classList.add("click-pop");
+            pop.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+            pop.style.left = e.clientX + "px";
+            pop.style.top = e.clientY + "px";
+            document.body.appendChild(pop);
+            setTimeout(() => pop.remove(), 1000);
+        });
+
+        function burstHearts() {
+            for (let i = 0; i < 12; i++) {
+                setTimeout(() => {
+                    const pop = document.createElement("div");
+                    pop.classList.add("click-pop");
+                    pop.innerText = emojis[Math.floor(Math.random() * emojis.length)];
+                    pop.style.left = (window.innerWidth / 2 + (Math.random() - 0.5) * 200) + "px";
+                    pop.style.top = (window.innerHeight / 2 + (Math.random() - 0.5) * 100) + "px";
+                    document.body.appendChild(pop);
+                    setTimeout(() => pop.remove(), 1000);
+                }, i * 50);
+            }
+        }
+    </script>
+</body>
+</html>
